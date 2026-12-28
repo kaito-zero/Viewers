@@ -30,7 +30,7 @@ export default class DICOMSRDisplayTool extends AnnotationTool {
 
     for (let i = 0; i < labelLength; i++) {
       const labelEntry = labels[i];
-      lines.push(`${_labelToShorthand(labelEntry.label)}: ${labelEntry.value}`);
+      lines.push(`${_labelToPrefix(labelEntry.label)}${labelEntry.value}`);
     }
 
     return lines;
@@ -393,6 +393,8 @@ export default class DICOMSRDisplayTool extends AnnotationTool {
   }
 }
 
+// What is shown in front of the value of a label. A shorthand carries its own
+// separator, and an empty one shows the value alone.
 const SHORT_HAND_MAP = {
   'Short Axis': 'W: ',
   'Long Axis': 'L: ',
@@ -401,12 +403,13 @@ const SHORT_HAND_MAP = {
   CORNERSTONEFREETEXT: '',
 };
 
-function _labelToShorthand(label) {
+function _labelToPrefix(label) {
   const shortHand = SHORT_HAND_MAP[label];
 
   if (shortHand !== undefined) {
     return shortHand;
   }
 
-  return label;
+  // A label without a shorthand is shown in full, with the same separator.
+  return `${label}: `;
 }
